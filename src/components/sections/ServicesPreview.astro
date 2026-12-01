@@ -2,7 +2,7 @@
 // src/components/sections/ServicesPreview.astro
 import Container from "../shared/Container.astro";
 import ServiceCard from "../cards/Service.astro";
-import { services } from "../../utils/data.ts";
+import { activeServices as services } from "../../utils/data.ts";
 
 // Solo los 3 primeros servicios (los más relevantes)
 const featured = services.slice(0, 3);

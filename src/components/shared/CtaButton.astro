@@ -1,6 +1,7 @@
 ---
 // src/components/shared/CtaButton.astro
 // Acepta un paquete o servicio opcional para pre-llenar el mensaje
+import { waLink } from "../../config/site";
 export interface Props {
   label?: string;
   package?: string;   // ej: "Paquete Premium"
@@ -10,14 +11,13 @@ export interface Props {
 
 const { label = "Cotizar Mi Evento", package: pkg, service, className = "" } = Astro.props;
 
-const phone = "525581657250";
 
 // Armar mensaje base según contexto
 let msg = "Hola, quiero cotizar un evento";
 if (pkg)     msg = `Hola, me interesa el *${pkg}*. ¿Podrían darme más información?`;
 if (service) msg = `Hola, me interesa el servicio de *${service}*. ¿Podrían cotizarme?`;
 
-const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+const waUrl = waLink(msg);
 ---
 
 <a

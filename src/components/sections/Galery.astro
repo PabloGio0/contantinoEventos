@@ -2,111 +2,35 @@
 // src/pages/galeria.astro
 
 import Container from "../shared/Container.astro";
+import { waLink } from "../../config/site";
 
 // type: "video" para MP4, omite el campo para imágenes
 // poster: imagen de preview para el video (recomendado)
 const media = [
-  {
-    src: "/galery/video-01.mp4",
-    alt: "Highlight del evento",
-    w: 900,
-    h: 1600,
-    type: "video",
-    poster: "/galery/portada-v02.jpg",
-  },
-  { src: "/galery/foto-01.jpg", alt: "Iluminación en boda", w: 800, h: 1200 },
-  {
-    src: "/galery/foto-02.jpeg",
-    alt: "Setup de audio profesional",
-    w: 1200,
-    h: 800,
-  },
-  {
-    src: "/galery/foto-03.jpg",
-    alt: "DJ en evento corporativo",
-    w: 800,
-    h: 800,
-  },
-  {
-    src: "/galery/foto-04.jpeg",
-    alt: "Pista de baile iluminada",
-    w: 1200,
-    h: 900,
-  },
-  { src: "/galery/foto-05.png", alt: "Montaje de XV años", w: 800, h: 1100 },
-  {
-    src: "/galery/foto-06.jpg",
-    alt: "Cabezas móviles en acción",
-    w: 1200,
-    h: 800,
-  },
-  { src: "/galery/foto-07.jpg", alt: "Decoración de mesas", w: 900, h: 1200 },
-  { src: "/galery/foto-08.jpg", alt: "Evento al aire libre", w: 1200, h: 800 },
-  {
-    src: "/galery/foto-09.jpeg",
-    alt: "Equipo de audio completo",
-    w: 800,
-    h: 900,
-  },
-  { src: "/galery/foto-10.jpg", alt: "Boda con laser show", w: 1200, h: 1000 },
-  {
-    src: "/galery/foto-11.jpg",
-    alt: "Conferencia corporativa",
-    w: 800,
-    h: 600,
-  },
-  { src: "/galery/foto-12.jpeg", alt: "Fiesta de graduación", w: 900, h: 1200 },
-  { src: "/galery/foto-13.jpg", alt: "Fiesta de graduación", w: 900, h: 1200 },
-  {
-    src: "/galery/video-02.mp4",
-    alt: "Highlight del evento",
-    w: 900,
-    h: 1600,
-    type: "video",
-    poster: "/galery/portada-v01.jpeg",
-  },
-  {
-    src: "/galery/video-03.mp4",
-    alt: "Montaje XV años",
-    w: 900,
-    h: 1600,
-    type: "video",
-    poster: "/galery/portada-v003.jpeg",
-  },
-  {
-    src: "/galery/video-04.mp4",
-    alt: "Montaje audio completo",
-    w: 900,
-    h: 1100,
-    type: "video",
-    poster : "/galery/portada-v04.jpeg",
-  },
-  {
-    src: "/galery/video-07.mp4",
-    alt: "Inicio de evento",
-    w: 900,
-    h: 1100,
-    type: "video",
-  },
-  {
-    src: "/galery/video-06.mp4",
-    alt: "Audio e Iluminación en teatro",
-    w: 900,
-    h: 1100,
-    type: "video",
-  },
-  {
-    src: "/galery/video-05.mp4",
-    alt: "Batucada",
-    w: 900,
-    h: 1100,
-    type: "video",
-    poster: "/galery/portada-v03.jpg",
-  },
+  { src: "/media/galeria/video-01.mp4", alt: "Highlight del evento", w: 720, h: 1280, type: "video", poster: "/media/galeria/portada-v02.jpg" },
+  { src: "/media/galeria/foto-01.jpg", alt: "Iluminación en boda", w: 720, h: 1071 },
+  { src: "/media/galeria/foto-02.jpeg", alt: "Setup de audio profesional", w: 1445, h: 1045 },
+  { src: "/media/galeria/foto-03.jpg", alt: "DJ en evento corporativo", w: 1200, h: 1600 },
+  { src: "/media/galeria/foto-04.jpeg", alt: "Pista de baile iluminada", w: 736, h: 552 },
+  { src: "/media/galeria/foto-05.jpg", alt: "Montaje de XV años", w: 1531, h: 1149 },
+  { src: "/media/galeria/foto-06.jpg", alt: "Cabezas móviles en acción", w: 900, h: 1400 },
+  { src: "/media/galeria/foto-07.jpg", alt: "Decoración de mesas", w: 1296, h: 1600 },
+  { src: "/media/galeria/foto-08.jpg", alt: "Evento al aire libre", w: 1600, h: 1072 },
+  { src: "/media/galeria/foto-09.jpeg", alt: "Equipo de audio completo", w: 1200, h: 1500 },
+  { src: "/media/galeria/foto-10.jpg", alt: "Boda con show láser", w: 1600, h: 1200 },
+  { src: "/media/galeria/foto-11.jpg", alt: "Conferencia corporativa", w: 1578, h: 1600 },
+  { src: "/media/galeria/foto-12.jpeg", alt: "Fiesta de graduación", w: 1401, h: 1200 },
+  { src: "/media/galeria/foto-13.jpg", alt: "Fiesta de graduación", w: 1600, h: 1566 },
+  { src: "/media/galeria/video-02.mp4", alt: "Highlight del evento", w: 848, h: 480, type: "video", poster: "/media/galeria/portada-v01.jpeg" },
+  { src: "/media/galeria/video-03.mp4", alt: "Montaje XV años", w: 1280, h: 720, type: "video", poster: "/media/galeria/portada-v003.jpeg" },
+  { src: "/media/galeria/video-04.mp4", alt: "Montaje de audio completo", w: 720, h: 1280, type: "video", poster: "/media/galeria/portada-v04.jpeg" },
+  { src: "/media/galeria/video-07.mp4", alt: "Inicio de evento", w: 1280, h: 720, type: "video", poster: "/media/galeria/video-07-poster.jpg" },
+  { src: "/media/galeria/video-06.mp4", alt: "Audio e iluminación en teatro", w: 1280, h: 720, type: "video", poster: "/media/galeria/video-06-poster.jpg" },
+  { src: "/media/galeria/video-05.mp4", alt: "Batucada", w: 720, h: 1280, type: "video", poster: "/media/galeria/portada-v03.jpg" },
 ];
 ---
 
-<main class="min-h-screen bg-black overflow-hidden">
+<div class="min-h-screen bg-black overflow-hidden">
   <!-- HERO -->
   <section class="relative pt-24 pb-16 overflow-hidden">
     <div
@@ -260,7 +184,7 @@ const media = [
         Cotiza ahora y crea momentos que recordarás toda la vida.
       </p>
       <a
-        href="https://wa.me/525581657250?text=Hola,%20vi%20su%20galer%C3%ADa%20y%20me%20interesa%20cotizar%20un%20evento"
+        href={waLink("Hola, vi su galería y me interesa cotizar un evento")}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold bg-gradient-to-r from-amber-400 to-amber-500 text-black hover:from-amber-500 hover:to-amber-600 transition-all duration-300 shadow-lg shadow-amber-400/20 hover:scale-105 active:scale-[0.98]"
@@ -274,7 +198,7 @@ const media = [
       </a>
     </Container>
   </section>
-</main>
+</div>
 
 <!-- LIGHTBOX -->
 <div

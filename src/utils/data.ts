@@ -1,9 +1,7 @@
-// src/data/data.ts
-import visibilityDilemma from "../assets/images/visibility-dilemma.jpg";
-import engagementGap from "../assets/images/engagement-gap.jpg";
-import resultsInHibernation from "../assets/images/results-in-hibernation.jpg";
+// src/utils/data.ts
+// Contenido del sitio: servicios, paquetes y preguntas frecuentes.
 
-// Interfaz para servicios (ya existente)
+// Interfaz para servicios
 export interface Service {
   slug: string;
   title: string;
@@ -11,6 +9,8 @@ export interface Service {
   heroDescription: string;
   longDescription?: string;
   icon: string;
+  /** false = no se publica todavía (queda listo para una versión futura) */
+  enabled?: boolean;
   features: string[];
   benefits: string[];
   seo: {
@@ -24,23 +24,17 @@ export interface Service {
 export interface Package {
   slug: string;
   name: string;
-  type: "basic" | "standard" | "premium" | "conference" | "custom";
+  type: "basic" | "standard" | "premium" | "conference" | "rental" | "custom";
   description: string;
   capacity: string;
   price: string;
   priceNote?: string;
-  durationHours?: number;
   icon: string;
   featured?: boolean;
-
-  // Vista comercial (tarjetas)
+  venue?: string;
   highlights: string[];
-
-  // Vista detalle (cuando entran al paquete)
   technicalDetails?: string[];
-
   includes: string[];
-
   upsells?: {
     name: string;
     price: string;
@@ -54,15 +48,15 @@ export const services: Service[] = [
     title: "Audio e Iluminación Profesional",
     shortDescription: "Sonido potente e iluminación profesional para transformar tu evento.",
     heroDescription: "Sistemas de sonido de alta fidelidad e iluminación arquitectónica diseñados para crear experiencias impactantes.",
-    longDescription: "Contamos con equipo de audio de primera línea: 4 Elipsis VA206, 2 Elipsis VAB118A, 2 EV ZLX G2, 2 Mackie Thump, 2 Graves FBT, todo ecualizado vía Driverack PA2. En iluminación: 6 Parleds, 6 Pixel Strobe 1048, 4 Cabezas móviles wash, 6 Cabezas móviles BEAM 7R, 2 Rayos láser 3W, Truss profesional, Control DMX (Chamsys) y máquina de humo.",
+    longDescription: "Equipo propio de audio line array, subwoofers, microfonía inalámbrica e iluminación robótica (cabezas móviles wash y beam, parleds, pixel strobe, láser y luces COB para escenario), con control DMX profesional. Escalamos el sistema según el espacio: desde reuniones de 20 personas hasta eventos de 500 a 600 asistentes.",
     icon: "🔊",
     features: [
-      "4 Elipsis VA206 + 2 VAB118A",
-      "2 EV ZLX G2 + 2 Mackie Thump",
-      "Driverack PA2 para ecualización profesional",
-      "6 Parleds + 6 Pixel Strobe 1048",
-      "10 Cabezas móviles (4 wash + 6 BEAM 7R)",
-      "Control DMX Chamsys + máquina de humo"
+      "Sistemas line array y subwoofers profesionales",
+      "Equipo para eventos de 20 a 600 personas",
+      "Microfonía inalámbrica para ponentes y anfitriones",
+      "Cabezas móviles wash y beam, parleds y pixel strobe",
+      "Luces COB para iluminar personas en escenario",
+      "Control DMX, láser y máquina de humo"
     ],
     benefits: [
       "Sonido claro y potente en todo el espacio",
@@ -71,8 +65,33 @@ export const services: Service[] = [
     ],
     seo: {
       title: "Audio e Iluminación Profesional para Eventos en CDMX",
-      description: "Renta de equipo de sonido profesional e iluminación para eventos. Elipsis, EV, Mackie y más. ¡Cotiza aquí!",
+      description: "Renta de equipo de sonido profesional e iluminación para eventos. Equipo propio para eventos de 20 a 600 personas. ¡Cotiza aquí!",
       keywords: ["audio profesional", "iluminación para eventos", "renta de sonido"]
+    }
+  },
+  {
+    slug: "pantalla-led",
+    title: "Pantalla LED",
+    shortDescription: "Pantalla LED pitch 3.9 para video, presentaciones y transmisión en tu evento.",
+    heroDescription: "Imagen brillante y nítida incluso con luz de día: ideal para conferencias, bodas, XV años y escenarios.",
+    longDescription: "Pantalla LED modular pitch 3.9 de 3 × 2 m (configurable según el espacio), con procesador de video y operador técnico. Úsala sola o intégrala con audio e iluminación en cualquiera de nuestros paquetes.",
+    icon: "🖥️",
+    features: [
+      "Pantalla LED pitch 3.9 de 3 × 2 m",
+      "Alto brillo, visible en interiores y exteriores",
+      "Presentaciones, videos, fotos y logotipos",
+      "Operador técnico durante el evento",
+      "Montaje y desmontaje incluidos"
+    ],
+    benefits: [
+      "Tus ponentes y momentos clave se ven desde cualquier lugar",
+      "Más impacto que un proyector, sin problemas de luz",
+      "Se puede rentar sola o dentro de un paquete"
+    ],
+    seo: {
+      title: "Renta de Pantalla LED para Eventos en CDMX",
+      description: "Renta de pantalla LED pitch 3.9 de 3 × 2 m para conferencias, bodas y eventos en CDMX. Incluye operador, montaje y desmontaje.",
+      keywords: ["renta de pantalla LED CDMX", "pantalla LED para eventos", "pantalla LED conferencias", "pantalla pitch 3.9"]
     }
   },
   {
@@ -93,9 +112,9 @@ export const services: Service[] = [
       "Ambiente dinámico y elegante"
     ],
     seo: {
-      title: "DJ Profesional para Bodas y Eventos en CDMX",
-      description: "DJ profesional para tu evento. Música personalizada y mezcla en vivo.",
-      keywords: ["dj profesional", "música para eventos"]
+      title: "DJ Profesional para Bodas, XV Años y Eventos en CDMX",
+      description: "DJ con más de 10 años de experiencia en eventos sociales en CDMX. Mezcla en vivo, playlist personalizada y equipo profesional incluido.",
+      keywords: ["dj profesional CDMX", "dj para boda", "dj para XV años", "música para eventos CDMX"]
     }
   },
   {
@@ -120,8 +139,8 @@ export const services: Service[] = [
     ],
     seo: {
       title: "Renta de Mobiliario para Eventos en CDMX",
-      description: "Renta de mesas, sillas, vajilla y mantelería para eventos.",
-      keywords: ["renta de mobiliario", "sillas para eventos"]
+      description: "Renta de mesas, sillas, vajilla y mantelería para eventos en CDMX. Montaje profesional incluido.",
+      keywords: ["renta de mobiliario", "sillas para eventos", "mesas para eventos CDMX"]
     }
   },
   {
@@ -143,227 +162,268 @@ export const services: Service[] = [
     ],
     seo: {
       title: "Meseros y Personal para Eventos en CDMX",
-      description: "Contrata meseros profesionales y personal para tu evento.",
-      keywords: ["meseros para eventos", "staff para bodas"]
+      description: "Contrata meseros profesionales y personal para tu evento en CDMX. Staff capacitado y uniformado.",
+      keywords: ["meseros para eventos", "staff para bodas", "personal para eventos CDMX"]
+    }
+  },
+  // Personajes en alianza con DCORA_SHOW.
+  // Oculto en la primera versión: cambia `enabled` a true para publicarlo.
+  {
+    slug: "personajes-botargas",
+    enabled: false,
+    title: "Personajes y Botargas",
+    shortDescription: "Personajes y botargas para animar fiestas infantiles y eventos temáticos.",
+    heroDescription: "Personajes caracterizados que llenan de emoción a niños y adultos.",
+    icon: "🎭",
+    features: [
+      "Personajes y botargas de calidad",
+      "Animación y convivencia con invitados",
+      "Ideal para fiestas infantiles y eventos temáticos"
+    ],
+    benefits: [
+      "Momentos y fotos inolvidables",
+      "Se integra con audio, iluminación y DJ",
+      "Un solo proveedor para todo tu evento"
+    ],
+    seo: {
+      title: "Personajes y Botargas para Fiestas en CDMX",
+      description: "Personajes y botargas para fiestas infantiles y eventos temáticos en CDMX.",
+      keywords: ["botargas CDMX", "personajes para fiestas", "show infantil CDMX"]
     }
   }
 ];
 
+/** Servicios publicados (los que tienen enabled: false no se muestran ni generan página). */
+export const activeServices = services.filter((s) => s.enabled !== false);
+
 export const packages: Package[] = [
-    {
-  slug: "paquete-standard",
-  name: "Paquete Standard",
-  type: "standard",
-  description: "Ideal para eventos sociales de 30 a 50 personas. Sonido potente, iluminación elegante y DJ profesional.",
-  capacity: "30 - 50 personas",
-  price: "$8,490",
-  durationHours: 4,
-  icon: "🎵",
-
-  highlights: [
-    "Sistema de sonido profesional",
-    "Iluminación ambiental elegante",
-    "DJ profesional en vivo",
-    "1 micrófono inalámbrico incluido",
-    "Técnico durante todo el evento"
-  ],
-
-  technicalDetails: [
-    "2 Mackie Thump",
-    "2 Elipsis VA206",
-    "1 Subwoofer Elipsis VAB118A",
-    "6 Parleds",
-    "Driverack PA2"
-  ],
-
-  includes: [
-    "Montaje y desmontaje",
-    "Operador técnico",
-    "Asesoría previa de playlist"
-  ],
-
-  upsells: [
-    { name: "Hora adicional", price: "+$1,200", description: "Extiende tu evento una hora más" },
-    { name: "Karaoke", price: "+$500", description: "Pantalla o proyector + micrófono inalámbrico" },
-    { name: "Pista de baile LED 3x3", price: "+$2,500" },
-    { name: "Micrófono inalámbrico adicional", price: "+$800" }
-  ]
-},
   {
-  slug: "paquete-plus",
-  name: "Paquete Plus",
-  type: "basic",
-  description: "La combinación perfecta de audio, iluminación y mobiliario para eventos de 50 a 80 personas.",
-  capacity: "50 - 80 personas",
-  price: "$15,900",
-  durationHours: 5,
-  icon: "🌟",
-  featured: true,
+    slug: "paquete-standard",
+    name: "Paquete Standard",
+    type: "basic",
+    description: "Sonido profesional, iluminación ambiental y DJ en vivo. Ideal para eventos de 30 a 50 personas.",
+    capacity: "30 - 50 personas",
+    price: "$8,500",
+    icon: "🎵",
 
-  highlights: [
-    "Sistema de sonido completo",
-    "Iluminación dinámica con efectos",
-    "DJ profesional en vivo",
-    "Mobiliario para invitados",
-    "2 meseros incluidos",
-    "1 micrófono inalámbrico"
-  ],
+    highlights: [
+      "2 bocinas EV ZLX G2 + 2 subwoofers FBT",
+      "6 parleds de iluminación ambiental",
+      "DJ profesional en vivo",
+      "Cabina sencilla",
+      "1 micrófono inalámbrico",
+      "Operador técnico incluido"
+    ],
 
-  technicalDetails: [
-    "4 Elipsis VA206",
-    "2 Subwoofers VAB118A",
-    "2 EV ZLX G2",
-    "6 Parleds + 4 Pixel Strobe",
-    "2 Cabezas móviles wash",
-    "Control DMX Chamsys"
-  ],
+    technicalDetails: [
+      "2 EV ZLX G2 (bocinas activas)",
+      "2 Subwoofers FBT",
+      "6 Parleds RGB",
+      "Cabina sencilla"
+    ],
 
-  includes: [
-    "30 sillas acojinadas",
-    "8 mesas redondas",
-    "Mantelería profesional",
-    "Montaje completo"
-  ],
+    includes: [
+      "DJ profesional en vivo",
+      "Operador técnico durante el evento",
+      "Montaje y desmontaje",
+      "Asesoría previa de playlist"
+    ],
 
-  upsells: [
-    { name: "Hora adicional", price: "+$1,400" },
-    { name: "Karaoke", price: "+$500" },
-    { name: "Pista de baile LED 4x4", price: "+$3,500" },
-    { name: "Cabezas móviles BEAM", price: "+$2,800" }
-  ]
-},
-  {
-  slug: "paquete-premium",
-  name: "Paquete Premium",
-  type: "premium",
-  description: "Experiencia completa de producción profesional para eventos de 80 a 120+ personas.",
-  capacity: "80 - 120+ personas",
-  price: "$24,900",
-  durationHours: 6,
-  icon: "✨",
-
-  highlights: [
-    "Producción integral profesional",
-    "Sistema completo de audio e iluminación",
-    "DJ profesional extendido",
-    "Mobiliario completo",
-    "4 meseros + coordinador",
-    "1 micrófono inalámbrico incluido"
-  ],
-
-  technicalDetails: [
-    "4 Elipsis VA206 + 2 VAB118A",
-    "2 EV ZLX G2 + 2 Mackie Thump",
-    "6 Parleds + 6 Pixel Strobe",
-    "4 Wash + 6 BEAM 7R",
-    "2 Rayos láser 3W",
-    "Máquina de humo",
-    "Truss profesional",
-    "Control DMX avanzado"
-  ],
-
-  includes: [
-    "50 sillas + 10 Tiffany",
-    "12 mesas redondas + 2 tablones",
-    "Vajilla 3 tiempos (100 pax)",
-    "Barra de bebidas",
-    "Chafers buffet (4)"
-  ],
-
-  upsells: [
-    { name: "Hora adicional", price: "+$1,800" },
-    { name: "Karaoke Premium", price: "+$500" },
-    { name: "Pista LED 5x5", price: "+$4,500" },
-    { name: "Micrófono inalámbrico adicional", price: "+$800" }
-  ]
-},
-{
-  slug: "paquete-conferencias",
-  name: "Paquete Conferencias",
-  type: "conference",
-  description: "Producción técnica profesional para conferencias, presentaciones y eventos corporativos.",
-  capacity: "Hasta 150 personas",
-  price: "$18,900",
-  durationHours: 6,
-  icon: "🎤",
-
-  highlights: [
-    "Sistema de audio claro y profesional",
-    "2 micrófonos inalámbricos",
-    "1 micrófono alámbrico",
-    "2 proyectores HD",
-    "Iluminación para escenario",
-    "Técnico especializado durante el evento"
-  ],
-
-  technicalDetails: [
-    "Sistema Line Array Elipsis",
-    "Driverack PA2",
-    "Monitores de escenario",
-    "Iluminación frontal tipo wash",
-    "Control DMX"
-  ],
-
-  includes: [
-    "Montaje técnico completo",
-    "Prueba de sonido previa",
-    "Soporte técnico en ponencias"
-  ],
-
-  upsells: [
-    { name: "Hora adicional", price: "+$1,500" },
-    { name: "Pantalla LED", price: "Cotización especial" },
-    { name: "Grabación del evento", price: "Cotización especial" }
-  ]
-},
-  {
-  slug: "paquete-personalizado",
-  name: "Arma tu paquete",
-  type: "custom",
-  description: "Diseña tu evento a la medida seleccionando exactamente lo que necesitas.",
-  capacity: "La que necesites",
-  price: "Personalizado",
-  priceNote: "Cotización a la medida",
-  icon: "⚙️",
-
-  highlights: [
-    "Selecciona solo lo que necesitas",
-    "Audio e iluminación por separado",
-    "Mobiliario a elección",
-    "Personal adicional",
-    "Karaoke y pista opcional"
-  ],
-
-  includes: [
-    "Asesoría personalizada",
-    "Cotización detallada",
-    "Flexibilidad total"
-  ]
-}
-];
-
-export const solutions = [
-  {
-    title: "Eventos sin impacto",
-    painPoint: "Muchos eventos tienen buena intención, pero carecen de ambientación profesional y terminan siendo olvidables.",
-    agitatepainPoint: "La música no conecta, la iluminación no destaca y la experiencia no genera emoción. Tus invitados lo notan.",
-    solution: "Diseñamos experiencias completas donde cada elemento —audio, iluminación y logística— trabaja en conjunto para crear momentos memorables.",
-    img: visibilityDilemma,
+    upsells: [
+      { name: "Karaoke", price: "+$500", description: "Pantalla o proyector + micrófono adicional" },
+      { name: "2 cabezas móviles BEAM 7R", price: "+$1,200" },
+      { name: "Pista de baile LED 3x3", price: "+$2,500" },
+      { name: "2do micrófono inalámbrico", price: "+$400" }
+    ]
   },
   {
-    title: "Problemas técnicos en el evento",
-    painPoint: "Fallos de sonido, retrasos en montaje o mala coordinación pueden arruinar meses de planeación.",
-    agitatepainPoint: "Nada genera más estrés que un micrófono que no funciona o un montaje incompleto cuando los invitados ya llegaron.",
-    solution: "Contamos con equipo propio y personal técnico capacitado para garantizar que todo funcione de manera impecable.",
-    img: engagementGap,
+    slug: "paquete-plus",
+    name: "Paquete Plus",
+    type: "standard",
+    description: "Line array Elipsis, iluminación de pista con BEAM 7R y pixel strobe, cabina iluminada y DJ profesional. El favorito para XV años y eventos de 50 a 80 personas.",
+    capacity: "50 - 80 personas",
+    price: "$12,500",
+    icon: "🌟",
+    featured: true,
+
+    highlights: [
+      "Line array Elipsis (4 VA-206 + 2 VAB-118A)",
+      "4 cabezas móviles BEAM 7R",
+      "4 pixel strobe 1048",
+      "6 parleds arquitectónicos",
+      "Cabina iluminada personalizada",
+      "DJ profesional en vivo",
+      "2 micrófonos inalámbricos"
+    ],
+
+    technicalDetails: [
+      "4 Elipsis VA-206",
+      "2 Elipsis VAB-118A (subwoofers)",
+      "4 Cabezas móviles BEAM 7R",
+      "4 Pixel Strobe 1048",
+      "6 Parleds RGB",
+      "Cabina iluminada personalizada"
+    ],
+
+    includes: [
+      "DJ profesional en vivo",
+      "Operador técnico durante el evento",
+      "Técnico de iluminación",
+      "Montaje y desmontaje",
+      "Asesoría previa de playlist y escenas de luz"
+    ],
+
+    upsells: [
+      { name: "Rayos láser 3W", price: "+$1,500", description: "2 láseres, espectacular en exteriores" },
+      { name: "Karaoke", price: "+$500", description: "Pantalla + micrófono adicional" },
+      { name: "Máquina de humo", price: "+$600" },
+      { name: "Pista de baile LED 4x4", price: "+$3,500" }
+    ]
   },
   {
-    title: "Falta de experiencia profesional",
-    painPoint: "No todos los proveedores entienden la importancia de la producción integral.",
-    agitatepainPoint: "Contratar por separado sonido, DJ y mobiliario puede generar desorganización y falta de coherencia visual.",
-    solution: "Integramos todos los servicios bajo una misma dirección técnica para asegurar armonía, calidad y eficiencia.",
-    img: resultsInHibernation,
+    slug: "paquete-premium",
+    name: "Paquete Premium",
+    type: "premium",
+    description: "Show completo con line array, láseres, máquina de humo, iluminación arquitectónica e iluminación de pista. DJ y técnico de iluminación dedicado. Para eventos de 80 a 150+ personas.",
+    capacity: "80 - 150+ personas",
+    price: "$18,500",
+    icon: "✨",
+
+    highlights: [
+      "Line array Elipsis profesional",
+      "4 BEAM 7R + 4 pixel strobe + 6 parleds",
+      "2 rayos láser 3W",
+      "Iluminación arquitectónica del venue",
+      "Máquina de humo + control DMX Chamsys",
+      "Cabina iluminada personalizada premium",
+      "DJ profesional en vivo",
+      "3 micrófonos inalámbricos"
+    ],
+
+    technicalDetails: [
+      "4 Elipsis VA-206 + 2 Elipsis VAB-118A",
+      "4 Cabezas móviles BEAM 7R",
+      "4 Pixel Strobe 1048",
+      "6 Parleds (pista) + parleds arquitectónicos",
+      "2 Rayos láser 3W",
+      "Máquina de humo",
+      "Control DMX Chamsys",
+      "Cabina iluminada personalizada premium"
+    ],
+
+    includes: [
+      "DJ profesional en vivo",
+      "Operador técnico durante el evento",
+      "Técnico de iluminación dedicado",
+      "Montaje y desmontaje",
+      "Asesoría previa de playlist y diseño de escenas de luz",
+      "Prueba de equipo previa al evento"
+    ],
+
+    upsells: [
+      { name: "Pista de baile LED 5x5", price: "+$4,500" },
+      { name: "Karaoke premium", price: "+$500", description: "Pantalla + micrófono adicional" },
+      { name: "Pantalla LED 3 × 2 m (pitch 3.9)", price: "+$6,000" },
+      { name: "Micrófono inalámbrico adicional", price: "+$400" }
+    ]
   },
+  {
+    slug: "paquete-conferencias",
+    name: "Paquete Conferencias",
+    type: "conference",
+    description: "Producción técnica profesional para conferencias, presentaciones y eventos corporativos hasta 150 personas.",
+    capacity: "Hasta 150 personas",
+    price: "$18,900",
+    icon: "🎤",
+
+    highlights: [
+      "Sistema de audio claro y profesional",
+      "2 micrófonos inalámbricos",
+      "1 micrófono alámbrico",
+      "2 proyectores HD",
+      "Iluminación para escenario",
+      "Técnico especializado durante el evento"
+    ],
+
+    technicalDetails: [
+      "Sistema Line Array Elipsis",
+      "Driverack PA2",
+      "Monitores de escenario",
+      "Iluminación frontal tipo wash",
+      "Control DMX"
+    ],
+
+    includes: [
+      "Montaje técnico completo",
+      "Prueba de sonido previa",
+      "Soporte técnico en ponencias"
+    ],
+
+    upsells: [
+      { name: "Hora adicional", price: "+$1,500" },
+      { name: "Pantalla LED 3 × 2 m (pitch 3.9)", price: "+$6,000" },
+      { name: "Grabación del evento", price: "Cotización especial" }
+    ]
+  },
+  {
+    slug: "renta-pantalla-led",
+    name: "Renta de Pantalla LED",
+    type: "rental",
+    description: "Solo la pantalla: LED pitch 3.9 de 3 × 2 m con operador, montaje y desmontaje. Ideal si ya tienes audio o solo necesitas proyectar.",
+    capacity: "Eventos de cualquier tamaño",
+    price: "$6,000",
+    icon: "🖥️",
+
+    highlights: [
+      "Pantalla LED pitch 3.9 de 3 × 2 m",
+      "Procesador de video y cableado",
+      "Operador técnico durante el evento",
+      "Renta por evento de 5 a 6 horas"
+    ],
+
+    technicalDetails: [
+      "Pitch 3.9 mm",
+      "Medida 3 × 2 m (6 m²)",
+      "Entrada HDMI desde laptop o switcher",
+      "Estructura para piso o truss"
+    ],
+
+    includes: [
+      "Traslado, montaje y desmontaje",
+      "Prueba de contenido previa al evento",
+      "Operador técnico",
+      "Asesoría sobre formato de videos y presentaciones"
+    ],
+
+    upsells: [
+      { name: "Hora adicional", price: "Cotización especial" },
+      { name: "Audio y microfonía", price: "Cotización especial" },
+      { name: "Iluminación de escenario", price: "Cotización especial" }
+    ]
+  },
+  {
+    slug: "paquete-personalizado",
+    name: "Arma tu paquete",
+    type: "custom",
+    description: "Diseña tu evento a la medida seleccionando exactamente lo que necesitas.",
+    capacity: "La que necesites",
+    price: "Personalizado",
+    priceNote: "Cotización a la medida",
+    icon: "⚙️",
+
+    highlights: [
+      "Selecciona solo lo que necesitas",
+      "Audio, iluminación o pantalla LED por separado",
+      "DJ profesional disponible",
+      "Karaoke y pista opcional"
+    ],
+
+    includes: [
+      "Asesoría personalizada",
+      "Cotización detallada sin compromiso",
+      "Flexibilidad total en equipo y personal"
+    ]
+  }
 ];
 
 export const faqs = [
@@ -373,7 +433,11 @@ export const faqs = [
   },
   {
     question: "¿El equipo de audio e iluminación es propio?",
-    answer: "Sí. Contamos con equipo profesional propio (Elipsis, EV, Mackie, etc.) lo que garantiza calidad y control total."
+    answer: "Sí. Todo el equipo es propio, lo que garantiza calidad, mantenimiento y control total el día de tu evento."
+  },
+  {
+    question: "¿Los paquetes incluyen DJ?",
+    answer: "Los paquetes Standard, Plus y Premium incluyen DJ profesional con mezcla en vivo y coordinación previa de playlist. En conferencias y renta de pantalla se cotiza aparte si lo necesitas."
   },
   {
     question: "¿Puedo armar mi paquete personalizado?",
@@ -381,14 +445,14 @@ export const faqs = [
   },
   {
     question: "¿El karaoke tiene costo adicional?",
-    answer: "Sí, el karaoke tiene un costo adicional de $500 que incluye pantalla, micrófono y selección de canciones."
+    answer: "Sí, el karaoke es un extra que incluye pantalla, micrófono y selección de canciones. Pídelo al cotizar."
   },
   {
-    question: "¿Qué incluye exactamente el equipo de audio?",
-    answer: "Contamos con 4 Elipsis VA206, 2 Elipsis VAB118A, 2 EV ZLX G2, 2 Mackie Thump, 2 Graves FBT, todo ecualizado con Driverack PA2."
+    question: "¿Para cuántas personas tienen equipo?",
+    answer: "Contamos con el equipo necesario para cubrir eventos desde 20 hasta 500 o 600 personas: audio line array, iluminación, pantalla LED y microfonía."
   },
   {
-    answer: "Operamos principalmente en CDMX y área metropolitana, con posibilidad de desplazamiento a otros estados.",
-    question: "¿En qué zonas trabajan?"
+    question: "¿En qué zonas trabajan?",
+    answer: "Operamos principalmente en CDMX y área metropolitana, con posibilidad de desplazamiento a otros estados."
   }
 ];

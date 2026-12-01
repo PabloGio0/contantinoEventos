@@ -5,7 +5,8 @@ import ServiceCard from "../cards/Service.astro";
 import Container from "../shared/Container.astro";
 import Paragraph from "../shared/Paragraph.astro";
 import Title from "../shared/Title.astro";
-import { services } from "../../utils/data.ts";
+import { activeServices as services } from "../../utils/data.ts";
+import { SITE } from "../../config/site";
 
 export interface Props {
   className?: string;
@@ -24,13 +25,14 @@ const schemaCollection = {
   itemListElement: services.map((service, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    url: `https://tusitio.com/servicios/${service.slug}`,
+    url: `${SITE.url}/servicios/${service.slug}`,
     name: service.title,
   })),
 };
 ---
 
 <script
+  is:inline
   type="application/ld+json"
   set:html={JSON.stringify(schemaCollection)}
 />
@@ -121,12 +123,12 @@ const schemaCollection = {
     </div>
 
     <!-- Grid de servicios -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-fr">
+    <div class="flex flex-wrap justify-center gap-6">
       {
         services.map((service) => (
           <a
             href={`/servicios/${service.slug}`}
-            class="group relative block h-full"
+            class="group relative block w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
           >
             <ServiceCard
               title={service.title}

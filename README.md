@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# Constantino Eventos & Producciones — sitio web
+
+Sitio estático hecho con Astro 4 y Tailwind. Se publica en Cloudflare Pages.
+
+## Dónde se edita cada cosa
+
+| Qué | Archivo |
+| --- | --- |
+| Teléfono/WhatsApp, correo, dominio, redes | `src/config/site.ts` |
+| Mostrar u ocultar precios (`PRICE_MODE`) | `src/config/site.ts` |
+| Servicios, paquetes, extras y preguntas frecuentes | `src/utils/data.ts` |
+| Fotos y videos de la galería | `public/media/galeria/` + lista en `src/components/sections/Galery.astro` |
+| Video de portada | `src/assets/videos/hero-720.mp4` |
+
+- **Precios:** `"ocultar"` (actual) no muestra ninguno, `"desde"` muestra "Desde $X" y `"completo"` muestra paquetes y extras.
+- **Personajes (DCORA_SHOW):** ya están en `data.ts` con `enabled: false`. Cambia a `true` para publicarlos.
+- **Dominio propio:** cuando lo compres, cambia la URL en `src/config/site.ts`, `astro.config.mjs` y `public/robots.txt`.
+
+## Comandos
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install        # instalar dependencias
+npm run dev        # ver el sitio en http://localhost:4321
+npm run build      # revisar y generar la versión final en ./dist
+npm run preview    # ver la versión final localmente
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Publicar en Cloudflare Pages
 
-## 🚀 Project Structure
+1. Sube los cambios a GitHub (`git add -A`, `git commit`, `git push`).
+2. En el panel de Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** y elige `PabloGio0/contantinoEventos`.
+3. Configuración de compilación:
+   - Framework preset: **Astro**
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Variable de entorno: `NODE_VERSION` = `20`
+4. Nombre del proyecto: `constantino-eventos` (así queda `constantino-eventos.pages.dev`). Si ese nombre está ocupado, usa otro y actualiza la URL en los tres archivos de arriba.
+5. Cada `git push` vuelve a publicar el sitio solo.
 
-Inside of your Astro project, you'll see the following folders and files:
+> Cloudflare Pages no acepta archivos de más de 25 MB. Antes de subir videos nuevos, comprímelos a 720p (H.264).
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Medios
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Los videos se pasaron a H.264 720p porque varios estaban en HEVC, que no se reproduce en Chrome/Firefox de muchos equipos. Las fotos se redujeron a 1600 px máximo.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Los originales siguen en `public/galery/` y `src/assets/videos/hero.mp4`, pero **no se publican** (lo evita `integrations/skip-originals.mjs`). Puedes moverlos a otra carpeta fuera del proyecto cuando quieras.

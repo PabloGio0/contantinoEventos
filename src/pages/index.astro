@@ -5,12 +5,13 @@ import ServicesPreview from "../components/sections/ServicesPreview.astro";
 import PackagesPreview from "../components/sections/PackagesPreview.astro";
 import GalleryPreview from "../components/sections/GalleryPreview.astro";
 import Divider from "../components/shared/Divider.astro";
+import { waLink } from "../config/site";
 ---
 
 <Layout
-  title="Producción de Eventos en CDMX — Constantino Eventos & Producciones"
-  description="DJ profesional, audio e iluminación, mobiliario y meseros para tu evento en CDMX. Más de 10 años de experiencia. ¡Cotiza gratis!"
-  keywords="producción de eventos CDMX, renta de sonido CDMX, DJ profesional CDMX, iluminación para eventos, paquetes para eventos"
+  title="Producción de Eventos en CDMX"
+  description="Audio, iluminación, pantalla LED, DJ, mobiliario y personal para eventos de 20 a 600 personas en CDMX. Equipo propio. ¡Cotiza gratis por WhatsApp!"
+  keywords="producción de eventos CDMX, renta de sonido CDMX, renta de pantalla LED CDMX, DJ profesional CDMX, iluminación para eventos"
 >
   <main class="flex flex-col overflow-hidden ">
     <!-- Gancho visual + CTA principal -->
@@ -45,7 +46,7 @@ import Divider from "../components/shared/Divider.astro";
           class="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
-            href="https://wa.me/525581657250?text=Hola,%20quiero%20cotizar%20un%20evento"
+            href={waLink()}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold

@@ -4,10 +4,11 @@ import Container from "../shared/Container.astro";
 import PackageCard from "../cards/PackageCard.astro";
 import { packages } from "../../utils/data.ts";
 
-// Mostramos: el destacado (Plus), el Premium y el Personalizado
-const preview = packages.filter(p =>
-  ["paquete-plus", "paquete-premium", "paquete-personalizado"].includes(p.slug)
-);
+// Mostramos: el destacado (Plus), el Premium y la renta de pantalla LED
+const previewSlugs = ["paquete-plus", "paquete-premium", "renta-pantalla-led"];
+const preview = previewSlugs
+  .map((slug) => packages.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
 ---
 
 <section class="relative py-20 overflow-hidden bg-gradient-to-b from-zinc-950 to-black">
@@ -47,7 +48,7 @@ const preview = packages.filter(p =>
             price={pkg.price}
             priceNote={pkg.priceNote}
             icon={pkg.icon}
-            includes={pkg.highlights}
+            includes={pkg.highlights ?? pkg.includes}
             featured={pkg.featured}
             type={pkg.type}
           />

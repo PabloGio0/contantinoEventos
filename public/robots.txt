@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://constantino-eventos.pages.dev/sitemap-index.xml

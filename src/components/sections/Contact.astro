@@ -1,13 +1,15 @@
 ---
 // src/components/sections/Contact.astro
 import Container from "../shared/Container.astro";
+import { SITE } from "../../config/site";
+import { packages, activeServices } from "../../utils/data.ts";
 
 export interface Props {
   className?: string;
 }
 const { className = "" } = Astro.props;
 
-const PHONE = "525581657250";
+const PHONE = SITE.whatsapp;
 ---
 
 <section
@@ -44,12 +46,13 @@ const PHONE = "525581657250";
           <!-- Fila: Nombre + Teléfono -->
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-medium text-zinc-300 mb-2">
+              <label for="f-name" class="block text-sm font-medium text-zinc-300 mb-2">
                 Nombre <span class="text-amber-400">*</span>
               </label>
               <input
                 id="f-name"
                 type="text"
+                autocomplete="name"
                 placeholder="Tu nombre completo"
                 class="w-full px-4 py-3 rounded-xl bg-zinc-800/80 border border-zinc-700
                   text-white placeholder-zinc-500
@@ -58,12 +61,13 @@ const PHONE = "525581657250";
               />
             </div>
             <div>
-              <label class="block text-sm font-medium text-zinc-300 mb-2">
+              <label for="f-phone" class="block text-sm font-medium text-zinc-300 mb-2">
                 Teléfono <span class="text-amber-400">*</span>
               </label>
               <input
                 id="f-phone"
                 type="tel"
+                autocomplete="tel"
                 placeholder="55 1234 5678"
                 class="w-full px-4 py-3 rounded-xl bg-zinc-800/80 border border-zinc-700
                   text-white placeholder-zinc-500
@@ -75,7 +79,7 @@ const PHONE = "525581657250";
 
           <!-- Tipo de evento -->
           <div>
-            <label class="block text-sm font-medium text-zinc-300 mb-2">
+            <label for="f-type" class="block text-sm font-medium text-zinc-300 mb-2">
               Tipo de evento <span class="text-amber-400">*</span>
             </label>
             <select
@@ -99,7 +103,7 @@ const PHONE = "525581657250";
           <!-- Fila: Fecha + Hora -->
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-medium text-zinc-300 mb-2">
+              <label for="f-date" class="block text-sm font-medium text-zinc-300 mb-2">
                 Fecha del evento <span class="text-amber-400">*</span>
               </label>
               <input
@@ -113,7 +117,7 @@ const PHONE = "525581657250";
               />
             </div>
             <div>
-              <label class="block text-sm font-medium text-zinc-300 mb-2">
+              <label for="f-time" class="block text-sm font-medium text-zinc-300 mb-2">
                 Horario aproximado
               </label>
               <input
@@ -131,7 +135,7 @@ const PHONE = "525581657250";
           <!-- Fila: Invitados + Lugar -->
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-medium text-zinc-300 mb-2">
+              <label for="f-guests" class="block text-sm font-medium text-zinc-300 mb-2">
                 Número de invitados <span class="text-amber-400">*</span>
               </label>
               <select
@@ -142,15 +146,15 @@ const PHONE = "525581657250";
                   transition-all duration-300 appearance-none cursor-pointer"
               >
                 <option value="" disabled selected>Selecciona un rango</option>
-                <option value="Menos de 30 personas">Menos de 30 personas</option>
-                <option value="30 – 50 personas">30 – 50 personas</option>
-                <option value="50 – 80 personas">50 – 80 personas</option>
-                <option value="80 – 120 personas">80 – 120 personas</option>
-                <option value="Más de 120 personas">Más de 120 personas</option>
+                <option value="Menos de 50 personas">Menos de 50 personas</option>
+                <option value="50 – 100 personas">50 – 100 personas</option>
+                <option value="100 – 200 personas">100 – 200 personas</option>
+                <option value="200 – 400 personas">200 – 400 personas</option>
+                <option value="Más de 400 personas">Más de 400 personas</option>
               </select>
             </div>
             <div>
-              <label class="block text-sm font-medium text-zinc-300 mb-2">
+              <label for="f-place" class="block text-sm font-medium text-zinc-300 mb-2">
                 Lugar del evento
               </label>
               <input
@@ -167,7 +171,7 @@ const PHONE = "525581657250";
 
           <!-- Paquete de interés -->
           <div>
-            <label class="block text-sm font-medium text-zinc-300 mb-2">
+            <label for="f-package" class="block text-sm font-medium text-zinc-300 mb-2">
               Paquete o servicio de interés
             </label>
             <select
@@ -179,24 +183,21 @@ const PHONE = "525581657250";
             >
               <option value="">No lo sé todavía / Necesito asesoría</option>
               <optgroup label="Paquetes">
-                <option value="Paquete Standard ($8,490)">Paquete Standard — $8,490 (30-50 personas)</option>
-                <option value="Paquete Plus ($15,900)">Paquete Plus — $15,900 (50-80 personas) ⭐</option>
-                <option value="Paquete Premium ($24,900)">Paquete Premium — $24,900 (80-120+ personas)</option>
-                <option value="Paquete Conferencias ($18,900)">Paquete Conferencias — $18,900 (hasta 150 personas)</option>
-                <option value="Paquete Personalizado">Arma tu paquete a la medida</option>
+                {packages.map((p) => (
+                  <option value={p.name}>{p.name} ({p.capacity})</option>
+                ))}
               </optgroup>
               <optgroup label="Servicios sueltos">
-                <option value="Audio e Iluminación">Audio e Iluminación</option>
-                <option value="DJ Profesional">DJ Profesional</option>
-                <option value="Mobiliario y Montaje">Mobiliario y Montaje</option>
-                <option value="Personal y Coordinación">Personal y Coordinación</option>
+                {activeServices.map((s) => (
+                  <option value={s.title}>{s.title}</option>
+                ))}
               </optgroup>
             </select>
           </div>
 
           <!-- Notas adicionales -->
           <div>
-            <label class="block text-sm font-medium text-zinc-300 mb-2">
+            <label for="f-notes" class="block text-sm font-medium text-zinc-300 mb-2">
               ¿Algo más que quieras agregar?
             </label>
             <textarea

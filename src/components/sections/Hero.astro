@@ -4,14 +4,18 @@ import Paragraph from "../shared/Paragraph.astro";
 import CtaButton from "../shared/CtaButton.astro";
 import ByResult from "./ByResult.astro";
 
+import { getImage } from "astro:assets";
 import myHeroImage1 from "../../assets/images/hero1.jpg";
-import hero from "../../assets/videos/hero.mp4";
+import hero from "../../assets/videos/hero-720.mp4";
 
 export interface Props {
   className?: string;
 }
 
 const { className } = Astro.props;
+
+// Póster optimizado (WebP) mientras carga el video
+const poster = await getImage({ src: myHeroImage1, width: 1280, format: "webp", quality: 70 });
 ---
 
 <section
@@ -26,7 +30,9 @@ const { className } = Astro.props;
       loop
       playsinline
       class="absolute inset-0 w-full h-full object-cover"
-      poster={myHeroImage1.src}
+      poster={poster.src}
+      preload="metadata"
+      aria-hidden="true"
     >
       <source src={hero} type="video/mp4" />
     </video>
@@ -42,9 +48,8 @@ const { className } = Astro.props;
     </h1>
 
     <Paragraph className="mt-4 sm:mt-6 text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto px-4 sm:px-6">
-      DJ profesional, audio e iluminación de alto nivel, mesas, sillas, meseros
-      y todo lo necesario para que tu evento funcione de principio a fin, con un
-      solo equipo.
+      Audio, iluminación, pantalla LED, DJ, mobiliario y personal: todo lo
+      necesario para que tu evento funcione de principio a fin, con un solo equipo.
     </Paragraph>
 
     <div class="mt-8 sm:mt-10 w-full flex flex-col items-center px-4 sm:px-0">
@@ -56,7 +61,7 @@ const { className } = Astro.props;
           href="/paquetes"
           class="text-zinc-300 hover:text-amber-400 transition-colors duration-300 text-sm underline underline-offset-4"
         >
-          Ver paquetes y precios →
+          Ver paquetes →
         </a>
       </div>
 
@@ -73,8 +78,8 @@ const { className } = Astro.props;
             <p class="text-zinc-400 mt-1 sm:mt-2 text-xs sm:text-sm">Años de experiencia</p>
           </div>
           <div>
-            <p class="text-3xl sm:text-4xl font-semibold text-amber-400">+100</p>
-            <p class="text-zinc-400 mt-1 sm:mt-2 text-xs sm:text-sm">Eventos realizados</p>
+            <p class="text-3xl sm:text-4xl font-semibold text-amber-400">20–600</p>
+            <p class="text-zinc-400 mt-1 sm:mt-2 text-xs sm:text-sm">Personas por evento</p>
           </div>
           <div>
             <p class="text-3xl sm:text-4xl font-semibold text-amber-400">100%</p>

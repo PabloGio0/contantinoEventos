@@ -5,6 +5,7 @@ import Title from "../shared/Title.astro";
 import Paragraph from "../shared/Paragraph.astro";
 import PackageCard from "../cards/PackageCard.astro";
 import { packages } from "../../utils/data.ts";
+import { PRICE_MODE } from "../../config/site";
 
 export interface Props {
   className?: string;
@@ -38,13 +39,14 @@ const { className } = Astro.props;
       </Title>
       
       <Paragraph className="text-zinc-400">
-        Desde eventos íntimos hasta grandes producciones. Todos nuestros paquetes incluyen 
-        equipo profesional y personal capacitado.
+        Desde reuniones de 20 personas hasta producciones de 600. Todos nuestros paquetes incluyen
+        equipo propio y personal capacitado.
+        {PRICE_MODE === "ocultar" && " Escríbenos por WhatsApp y te enviamos la cotización completa."}
       </Paragraph>
     </div>
 
     <!-- Grid de paquetes -->
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-fr">
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
       {packages.map((pkg) => (
         <a
           href={`/paquetes/${pkg.slug}`}
@@ -70,7 +72,7 @@ const { className } = Astro.props;
     <div class="text-center">
       <div class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-900/50 border border-amber-400/20 text-zinc-400 text-sm">
         <span class="text-amber-400">✨</span>
-        Todos los paquetes pueden incluir karaoke (+$500), pista de baile o micrófonos adicionales
+        Todos los paquetes pueden incluir pantalla LED, karaoke, pista de baile o micrófonos adicionales
       </div>
     </div>
   </Container>

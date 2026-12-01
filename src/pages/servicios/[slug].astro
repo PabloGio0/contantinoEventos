@@ -3,7 +3,8 @@
 import Layout from "../../layouts/Layout.astro";
 import Container from "../../components/shared/Container.astro";
 import CtaButton from "../../components/shared/CtaButton.astro";
-import { services } from "../../utils/data.ts";
+import { activeServices as services } from "../../utils/data.ts";
+import { SITE } from "../../config/site";
 
 export async function getStaticPaths() {
   return services.map((service) => ({
@@ -22,9 +23,11 @@ const schemaService = {
   "description": service.longDescription || service.heroDescription,
   "provider": {
     "@type": "LocalBusiness",
-    "name": "Nombre de tu empresa",
+    "name": SITE.name,
+    "url": SITE.url,
     "areaServed": "CDMX",
-    "priceRange": "$$"
+    "telephone": `+${SITE.whatsapp}`,
+    "email": SITE.email
   },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
@@ -47,7 +50,7 @@ const schemaService = {
   keywords={service.seo.keywords.join(", ")}
 >
   <!-- Schema markup -->
-  <script type="application/ld+json" set:html={JSON.stringify(schemaService)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schemaService)} />
 
   <!-- Hero Section -->
   <section class="relative pt-36 pb-20 overflow-hidden bg-gradient-to-b from-black via-zinc-900 to-amber-950">

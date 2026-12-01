@@ -1,8 +1,9 @@
 ---
 import monograma from "../assets/logos/monograma.svg";
 
-const WA_URL =
-  "https://wa.me/525581657250?text=Hola,%20quiero%20cotizar%20un%20evento";
+import { waLink } from "../config/site";
+
+const WA_URL = waLink();
 
 const navItems = [
   { href: "/", text: "Inicio" },
